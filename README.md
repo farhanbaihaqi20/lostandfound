@@ -4,12 +4,10 @@
 
 # UNNES Lost & Found
 
-**A verified campus lost-and-found ecosystem combining community reporting, anti-fraud ownership verification, digital handover (BAST), and on-campus runner logistics.**
-
-Built for the **Universitas Negeri Semarang (UNNES)** community.
+Campus lost-and-found web app for **Universitas Negeri Semarang (UNNES)** with ownership verification (Blind Test), digital handover records (BAST), real-time chat, and on-campus runner delivery.
 
 <p align="center">
-  <a href="https://www.unicelostandfound.biz.id/"><strong>Live Demo ↗</strong></a>
+  <a href="https://www.unicelostandfound.biz.id/"><strong>Live Site ↗</strong></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/farhanbaihaqi20/lostandfound/issues">Report Bug</a>
   &nbsp;·&nbsp;
@@ -33,53 +31,53 @@ Built for the **Universitas Negeri Semarang (UNNES)** community.
 
 ---
 
-## Overview
+## About
 
-Lost items on university campuses are usually scattered across group chats, social media posts, and manual security logs—making recovery slow and prone to false claims.
+Lost items on campus usually end up scattered across WhatsApp groups, Instagram stories, or paper logs. Finding them takes too long, and proving who actually owns a found item is often messy.
 
-**UNNES Lost & Found** solves this with a structured, community-first platform backed by a sustainable campus service model:
+We built **UNNES Lost & Found** to put everything in one place, combining a free community board with a practical campus service:
 
-- **Trust-first recovery:** Claimants must pass a **Blind Test** against hidden item details before a match is approved.
-- **Accountable handovers:** Every completed return is finalized with a dual-party **Digital BAST** (*Berita Acara Serah Terima*) signed by both the owner and the finder (with optional Posko Admin endorsement).
-- **Sustainable campus logistics:** Integrated **Campus Runner** pickup-and-delivery ordering bridges community utility with an operational service layer for verified matches.
+- **Verified claims:** Anyone claiming a found item has to pass a **Blind Test** based on hidden details submitted by the finder.
+- **Digital BAST (*Berita Acara Serah Terima*):** A return is only marked complete after both the owner and finder sign the digital handover form (with optional Posko Admin confirmation).
+- **Campus Runner:** Verified owners can request on-campus pickup and delivery directly through the app.
 
 ---
 
-## Key Features
+## Features
 
-### Community & Discovery
-- **Structured Lost & Found Reporting** — Dedicated flows for lost (`hilang`) and found (`temuan`) items with campus building, floor, room, and category metadata.
-- **Smart Explore & Priority Sorting** — Filterable catalog with priority ranking so urgent and active reports stay visible.
-- **Client-Side Image Compression** — Built-in image compressor paired with Cloudinary CDN uploads for fast, lightweight mobile reporting.
-- **In-App Notifications & Dashboard** — Track active reports, claim progress, and match updates from a single personal dashboard.
+### Community & Reporting
+- **Lost & Found Posts:** Separate forms for lost (`hilang`) and found (`temuan`) items with UNNES building, floor, room, and category fields.
+- **Search & Priority Sorting:** Filter items by category, status, or location, with active and urgent posts ranked first.
+- **Client-Side Image Compression:** Compresses photos in the browser before uploading to Cloudinary so mobile uploads stay fast.
+- **User Dashboard & Notifications:** Keep track of your reports, claim statuses, and match updates in one view.
 
-### Trust, Security & Verification
-- **Blind Test Verification** — Finders record hidden details and verification questions stored with database-level protection; claimants answer them before ownership is granted.
-- **Dual-Party Digital BAST** — Formal handover record requiring digital signatures (Name & NIM) from both Owner and Finder before a case is marked complete.
-- **Claim Objection & Found Reports** — Built-in workflows for contesting claims and reporting matches on existing lost-item posts.
-- **Security Hardening** — Supabase Row Level Security (RLS) policies, protected routes, and production HTTP security headers (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`).
+### Verification & Security
+- **Blind Test:** Finders set private verification questions and hidden details protected at the database level. Claimants must answer them before getting matched.
+- **Dual-Party Digital BAST:** Requires digital sign-off (Full Name and NIM) from both owner and finder to close a case.
+- **Claim Objections & Found Reports:** Supports disputing suspicious claims and reporting matches on existing lost-item posts.
+- **Hardened Backend & Headers:** Uses Supabase Row Level Security (RLS), route guards, and production HTTP security headers via `vercel.json`.
 
-### Communication & Campus Logistics
-- **Real-Time Match Chat** — Direct, match-scoped messaging powered by Supabase Realtime so verified owners and finders can coordinate safely.
-- **Campus Runner Service** — On-campus pickup and delivery ordering gated behind verified ownership/matches, managed end-to-end by admins.
-- **Finder Bounty / Reward Support** — Optional appreciation tracking for lost-item reports.
+### Messaging & Campus Runner
+- **Real-Time Chat:** Private chat room per verified match using Supabase Realtime.
+- **Runner Pickup & Delivery:** Order an on-campus runner to pick up and deliver verified items, managed through the admin orders panel.
+- **Optional Bounty:** Owners can attach a reward amount to lost-item listings.
 
-### Admin & Superadmin Console
-- **Post Moderation** — Review, approve, or reject incoming reports with structured rejection reasons.
-- **Claim & Found-Report Verification** — Audit Blind Test scores and approve or decline claims.
-- **Runner Order Operations** — Track and fulfill campus pickup/delivery requests.
-- **User & Role Management** — Superadmin controls for managing roles and platform safety.
+### Admin Panel
+- **Post Moderation:** Approve or reject submitted reports with custom rejection reasons.
+- **Claim & Found-Report Review:** Check Blind Test answers and approve or reject ownership claims.
+- **Runner Orders:** Manage and update status for campus delivery requests.
+- **User Management:** Superadmin controls for user roles and moderation.
 
 ---
 
 ## Tech Stack
 
-| Layer | Technology |
+| Layer | Stack |
 | :--- | :--- |
 | **Frontend** | React 18, Vite 5, React Router v6, Lucide React, Canvas Confetti |
-| **Backend & Database** | Supabase (PostgreSQL, Authentication, Realtime, Row Level Security) |
-| **Media & Storage** | Cloudinary (unsigned client uploads with client-side compression) |
-| **Hosting & Security** | Vercel (SPA routing rewrites & HTTP security headers) |
+| **Backend & DB** | Supabase (PostgreSQL, Auth, Realtime, Row Level Security) |
+| **Media Storage** | Cloudinary (unsigned uploads with client-side compression) |
+| **Deployment** | Vercel (SPA rewrites and security headers) |
 
 ---
 
@@ -87,37 +85,37 @@ Lost items on university campuses are usually scattered across group chats, soci
 
 ```text
 lostandfound/
-├── public/                     # Static assets, logo & category images
+├── public/                     # Logo, favicon, and category images
 ├── src/
-│   ├── components/             # Reusable UI & workflow modals (BAST, BlindTest, RunnerOrder, etc.)
-│   ├── contexts/               # AuthContext & DataContext state providers
-│   ├── data/                   # Campus buildings & initial reference data
-│   ├── lib/                    # Supabase client, storage, sorting & admin services
+│   ├── components/             # UI components & modals (BAST, BlindTest, RunnerOrder, etc.)
+│   ├── contexts/               # AuthContext and DataContext
+│   ├── data/                   # UNNES building list and initial data
+│   ├── lib/                    # Supabase client, Cloudinary upload, sorting & admin helpers
 │   ├── pages/
 │   │   ├── admin/              # Admin dashboard, moderation, claims, orders & users
-│   │   ├── auth/               # Login & registration pages
+│   │   ├── auth/               # Login and register pages
 │   │   └── ...                 # Landing, Explore, ItemDetail, Report, Messages, Profile
-│   ├── App.jsx                 # Application routes & role guards
+│   ├── App.jsx                 # App routes and auth/admin guards
 │   └── main.jsx                # Entry point
 ├── supabase/
-│   ├── schema.sql              # Core PostgreSQL schema & RLS policies
-│   └── migrations/             # Incremental database & security migrations
+│   ├── schema.sql              # Base PostgreSQL schema and RLS policies
+│   └── migrations/             # Incremental SQL migrations
 ├── .env.example                # Environment variable template
-├── vercel.json                 # Production headers & SPA rewrites
-└── vite.config.js              # Vite configuration
+├── vercel.json                 # Vercel headers and SPA routing
+└── vite.config.js              # Vite config
 ```
 
 ---
 
-## Getting Started
+## Local Setup
 
 ### Prerequisites
 
-- **Node.js** `>= 18.x` and **npm**
+- Node.js `18+` and npm
 - A [Supabase](https://supabase.com/) project
 - A [Cloudinary](https://cloudinary.com/) account with an unsigned upload preset
 
-### 1. Clone the repository
+### 1. Clone the repo
 
 ```bash
 git clone https://github.com/farhanbaihaqi20/lostandfound.git
@@ -130,9 +128,9 @@ cd lostandfound
 npm install
 ```
 
-### 3. Configure environment variables
+### 3. Set up environment variables
 
-Copy `.env.example` to `.env` and fill in your credentials:
+Copy `.env.example` to `.env` and fill in your keys:
 
 ```bash
 cp .env.example .env
@@ -148,11 +146,11 @@ VITE_CLOUDINARY_CLOUD_NAME=your-cloud-name
 VITE_CLOUDINARY_UPLOAD_PRESET=your-unsigned-preset
 ```
 
-### 4. Set up the database
+### 4. Initialize the database
 
-Run [`supabase/schema.sql`](./supabase/schema.sql) in your Supabase SQL Editor, followed by the SQL migration scripts in [`supabase/`](./supabase/) and [`supabase/migrations/`](./supabase/migrations/) to enable Realtime chat, Runner orders, BAST signatures, and RLS security hardening.
+Run [`supabase/schema.sql`](./supabase/schema.sql) in the Supabase SQL Editor, then apply the migration files in [`supabase/`](./supabase/) and [`supabase/migrations/`](./supabase/migrations/) to set up Realtime chat, Runner orders, BAST signatures, and RLS policies.
 
-### 5. Start the development server
+### 5. Run the app
 
 ```bash
 npm run dev
@@ -169,34 +167,32 @@ npm run preview
 
 ## Deployment
 
-The project is pre-configured for **Vercel** via [`vercel.json`](./vercel.json) (including SPA fallback rewrites and security headers):
+This repo is configured for **Vercel** via [`vercel.json`](./vercel.json):
 
-1. Import `farhanbaihaqi20/lostandfound` into Vercel.
+1. Import `farhanbaihaqi20/lostandfound` in Vercel.
 2. Add the environment variables from `.env.example`.
-3. Deploy — Vite outputs the production bundle to `dist/`.
+3. Deploy (Vite outputs the production build to `dist/`).
 
 ---
 
-## Core Team
-
-Built with care by:
+## Team
 
 <table>
   <tr>
-    <td align="center" width="220">
+    <td align="center" width="240">
       <a href="https://github.com/farhanbaihaqi20">
         <img src="https://github.com/farhanbaihaqi20.png?size=96" width="72" style="border-radius:50%" alt="Farhan Baihaqi" /><br />
         <sub><b>Farhan Baihaqi</b></sub>
       </a><br />
-      <sub>Co-Creator · Full-Stack & Architecture</sub><br />
+      <sub>Full-Stack & Architecture</sub><br />
       <sub><a href="https://github.com/farhanbaihaqi20">@farhanbaihaqi20</a></sub>
     </td>
-    <td align="center" width="220">
+    <td align="center" width="240">
       <a href="https://github.com/Damnielll">
         <img src="https://github.com/Damnielll.png?size=96" width="72" style="border-radius:50%" alt="Daniel Kristiawan" /><br />
         <sub><b>Daniel Kristiawan</b></sub>
       </a><br />
-      <sub>Co-Creator · Frontend & Mobile UI/UX</sub><br />
+      <sub>Frontend & Mobile UI</sub><br />
       <sub><a href="https://github.com/Damnielll">@Damnielll</a></sub>
     </td>
   </tr>
@@ -206,18 +202,18 @@ Built with care by:
 
 ## Contributing
 
-Contributions, issues, and feature requests are welcome!
+Pull requests and bug reports are welcome.
 
 1. Fork the repository
-2. Create your feature branch (`git checkout -b feat/amazing-feature`)
-3. Commit your changes (`git commit -m "feat: add amazing feature"`)
-4. Push to the branch (`git push origin feat/amazing-feature`)
+2. Create your branch (`git checkout -b feat/your-feature`)
+3. Commit your changes (`git commit -m "feat: add your feature"`)
+4. Push to your branch (`git push origin feat/your-feature`)
 5. Open a Pull Request
 
 ---
 
 ## License
 
-Distributed under the **MIT License**. See [`LICENSE`](./LICENSE) for more information.
+MIT License. See [`LICENSE`](./LICENSE) for details.
 
-You are free to use, modify, fork, and build commercial projects on top of this codebase, provided that the original copyright notice and license attribution to **Farhan Baihaqi & Daniel Kristiawan** are preserved.
+You are free to use, fork, modify, and use this codebase commercially as long as you keep the copyright and license attribution to **Farhan Baihaqi & Daniel Kristiawan**.
